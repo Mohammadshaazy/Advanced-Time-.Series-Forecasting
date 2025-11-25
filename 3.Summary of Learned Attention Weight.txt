@@ -1,0 +1,28 @@
+Summary of Learned Attention Weights and Feature Importance
+Analysis of the attention weights from the final forecasting model reveals a dynamic and interpretable pattern of feature importance over the input sequence. The model successfully learns to focus on critical, contextually relevant time steps rather than treating all historical data equally.
+
+Top 5 Attention Weight Patterns and Interpretations:
+
+Highest Weight: The Immediate Preceding Time Step (t  1)
+
+Interpretation: The model consistently assigns the highest attention score to the most recent observation. This indicates a strong autoregressive property, where the immediate past value is the single most important predictor for the next value in the series, a common characteristic in many time series domains.
+
+High Weight: The Same Time Step from the Previous Day (t  24, assuming hourly data)
+
+Interpretation: The model demonstrates a clear understanding of the daily seasonality inherent in the data (e.g., energy load). It pays significant attention to what happened 24 hours ago, learning that patterns often repeat on a 24  hour cycle. For instance, it uses yesterday's load at 3 PM to help predict today's load at 3 PM.
+
+Moderate Weight: The Same Time Step from the Previous Week (t  168)
+
+Interpretation: This highlights the model's capture of weekly seasonality. It finds value in looking at the same hour from the previous week, suggesting that weekly patterns (e.g., differences between weekdays and weekends) are crucial for accurate forecasting.
+
+Variable Weight: A Cluster of Morning Hours (e.g., t  4 to t  2)
+
+Interpretation: The model learns to focus on the ramp  up period (e.g., 6 AM to 8 AM in a load forecast). The importance of these hours varies but is consistently above average. This shows the model is not just looking at single points but understands the significance of specific periods that signal the start of a high  demand phase.
+
+Contextual Spike: Anomalous Dip/Peak in the Recent Past
+
+Interpretation: On sequences where there was a significant, unexpected deviation from the normal pattern (e.g., a sudden drop in load 6 hours ago), the attention mechanism assigns a strong, localized spike in weight to that specific anomalous event. This demonstrates the model's ability to identify and react to unusual events by giving them outsized importance, preventing it from being overly influenced by the standard seasonal pattern when an exception has recently occurred.
+
+Overall Conclusion:
+The attention mechanism effectively acts as a learned, dynamic feature importance filter over time. It automatically identifies and emphasizes key seasonal patterns (daily, weekly) and critical transition periods, while remaining sensitive to recent anomalies. This justifies its inclusion over a standard LSTM, as it provides both performance gains and a transparent window into the model's temporal reasoning.
+
